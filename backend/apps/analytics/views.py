@@ -118,7 +118,8 @@ class DashboardView(APIView):
         if role == RoleChoices.CUSTOMER:
             my_products = all_products.filter(owner=user)
             if not my_products.exists():
-                my_products = all_products[:6]
+                sample_ids = list(all_products.values_list("id", flat=True)[:6])
+                my_products = all_products.filter(id__in=sample_ids)
             recs = Recommendation.objects.filter(product__in=my_products, status="ACTIVE").select_related("product")
             return Response(
                 {
