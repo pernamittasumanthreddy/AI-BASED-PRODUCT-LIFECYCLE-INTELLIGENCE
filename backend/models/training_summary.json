@@ -1,0 +1,180 @@
+{
+  "version": "v20261221045751",
+  "trained_at": "2026-12-21T04:57:51.683057+00:00",
+  "regressors": {
+    "random_forest_regressor": {
+      "name": "Random Forest Regressor",
+      "task": "regression",
+      "version": "v20261221045751",
+      "artifact_path": "random_forest_regressor.joblib",
+      "metrics": {
+        "mae": 4.8,
+        "rmse": 7.012,
+        "r2": 0.9586,
+        "cv_r2_mean": 0.9539
+      },
+      "training_rows": 2720,
+      "test_rows": 480,
+      "training_seconds": 5.29,
+      "feature_importances": {
+        "component_condition_avg": 0.5285,
+        "expected_lifespan_months": 0.279,
+        "operating_cycles": 0.0591,
+        "age_months": 0.0453,
+        "battery_health_pct": 0.0394,
+        "physical_condition_score": 0.0108,
+        "avg_temperature_c": 0.0107,
+        "daily_usage_hours": 0.0088,
+        "category": 0.0078,
+        "maintenance_frequency_per_year": 0.0066,
+        "usage_intensity_score": 0.003,
+        "repair_count": 0.0008,
+        "failure_history_count": 0.0004
+      }
+    },
+    "xgboost_regressor": {
+      "name": "XGBoost Regressor",
+      "task": "regression",
+      "version": "v20261221045751",
+      "artifact_path": "xgboost_regressor.joblib",
+      "metrics": {
+        "mae": 4.019,
+        "rmse": 5.729,
+        "r2": 0.9724,
+        "cv_r2_mean": 0.965
+      },
+      "training_rows": 2720,
+      "test_rows": 480,
+      "training_seconds": 4.3,
+      "feature_importances": {
+        "component_condition_avg": 0.3445,
+        "expected_lifespan_months": 0.2331,
+        "category": 0.1861,
+        "battery_health_pct": 0.0685,
+        "physical_condition_score": 0.0582,
+        "operating_cycles": 0.0524,
+        "age_months": 0.0265,
+        "usage_intensity_score": 0.0104,
+        "daily_usage_hours": 0.0059,
+        "avg_temperature_c": 0.0056,
+        "maintenance_frequency_per_year": 0.0045,
+        "repair_count": 0.0025,
+        "failure_history_count": 0.0019
+      }
+    },
+    "gradient_boosting_regressor": {
+      "name": "Gradient Boosting Regressor",
+      "task": "regression",
+      "version": "v20261221045751",
+      "artifact_path": "gradient_boosting_regressor.joblib",
+      "metrics": {
+        "mae": 4.208,
+        "rmse": 5.897,
+        "r2": 0.9707,
+        "cv_r2_mean": 0.9615
+      },
+      "training_rows": 2720,
+      "test_rows": 480,
+      "training_seconds": 9.84,
+      "feature_importances": {
+        "component_condition_avg": 0.5159,
+        "expected_lifespan_months": 0.3049,
+        "operating_cycles": 0.0466,
+        "physical_condition_score": 0.0393,
+        "age_months": 0.039,
+        "battery_health_pct": 0.0286,
+        "category": 0.012,
+        "usage_intensity_score": 0.006,
+        "maintenance_frequency_per_year": 0.003,
+        "avg_temperature_c": 0.0029,
+        "daily_usage_hours": 0.0016,
+        "repair_count": 0.0002,
+        "failure_history_count": 0.0
+      }
+    }
+  },
+  "classifiers": {
+    "decision_tree_classifier": {
+      "name": "Decision Tree Classifier",
+      "task": "classification",
+      "version": "v20261221045751",
+      "artifact_path": "decision_tree_classifier.joblib",
+      "metrics": {
+        "accuracy": 0.8,
+        "precision": 0.816,
+        "recall": 0.8,
+        "f1_score": 0.8052,
+        "roc_auc": 0.9169,
+        "cv_f1_mean": 0.7699
+      },
+      "training_rows": 2720,
+      "test_rows": 480,
+      "training_seconds": 0.45,
+      "feature_importances": {
+        "component_condition_avg": 0.743,
+        "physical_condition_score": 0.0962,
+        "daily_usage_hours": 0.0371,
+        "failure_history_count": 0.0284,
+        "battery_health_pct": 0.0231,
+        "maintenance_frequency_per_year": 0.0204,
+        "age_months": 0.013,
+        "operating_cycles": 0.0126,
+        "avg_temperature_c": 0.01,
+        "usage_intensity_score": 0.0087,
+        "repair_count": 0.0065,
+        "category": 0.0008,
+        "expected_lifespan_months": 0.0002
+      }
+    },
+    "random_forest_classifier": {
+      "name": "Random Forest Classifier",
+      "task": "classification",
+      "version": "v20261221045751",
+      "artifact_path": "random_forest_classifier.joblib",
+      "metrics": {
+        "accuracy": 0.85,
+        "precision": 0.8615,
+        "recall": 0.85,
+        "f1_score": 0.8531,
+        "roc_auc": 0.9641,
+        "cv_f1_mean": 0.8199
+      },
+      "training_rows": 2720,
+      "test_rows": 480,
+      "training_seconds": 5.44,
+      "feature_importances": {
+        "component_condition_avg": 0.3143,
+        "physical_condition_score": 0.1376,
+        "repair_count": 0.1059,
+        "age_months": 0.0904,
+        "operating_cycles": 0.0836,
+        "battery_health_pct": 0.0585,
+        "failure_history_count": 0.0507,
+        "avg_temperature_c": 0.0329,
+        "daily_usage_hours": 0.0319,
+        "maintenance_frequency_per_year": 0.0301,
+        "usage_intensity_score": 0.0239,
+        "expected_lifespan_months": 0.0204,
+        "category": 0.0198
+      }
+    }
+  },
+  "best_regressor": "xgboost_regressor",
+  "best_classifier": "random_forest_classifier",
+  "data_source": "synthetic",
+  "features": [
+    "category",
+    "age_months",
+    "daily_usage_hours",
+    "usage_intensity_score",
+    "operating_cycles",
+    "repair_count",
+    "maintenance_frequency_per_year",
+    "component_condition_avg",
+    "failure_history_count",
+    "avg_temperature_c",
+    "battery_health_pct",
+    "physical_condition_score",
+    "expected_lifespan_months"
+  ]
+}

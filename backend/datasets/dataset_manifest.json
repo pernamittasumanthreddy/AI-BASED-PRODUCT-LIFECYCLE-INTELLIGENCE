@@ -1,0 +1,36 @@
+{
+  "data_source": "synthetic",
+  "notice": "Generated locally using documented physical degradation heuristics. Not field telemetry.",
+  "seed": 42,
+  "total_rows": 3200,
+  "splits": {
+    "train": 2240,
+    "validation": 480,
+    "test": 480
+  },
+  "features": [
+    "category",
+    "age_months",
+    "daily_usage_hours",
+    "usage_intensity_score",
+    "operating_cycles",
+    "repair_count",
+    "maintenance_frequency_per_year",
+    "component_condition_avg",
+    "failure_history_count",
+    "avg_temperature_c",
+    "battery_health_pct",
+    "physical_condition_score",
+    "expected_lifespan_months"
+  ],
+  "categories": [
+    "Laptops",
+    "Smartphones",
+    "Batteries",
+    "Computer components",
+    "Household appliances",
+    "Industrial equipment",
+    "Electronic accessories",
+    "Office equipment"
+  ]
+}
