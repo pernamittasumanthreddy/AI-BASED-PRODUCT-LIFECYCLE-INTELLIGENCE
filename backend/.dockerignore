@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.coverage
+db.sqlite3
+media/
+reports/*.pdf
+reports/*.csv
+.env
