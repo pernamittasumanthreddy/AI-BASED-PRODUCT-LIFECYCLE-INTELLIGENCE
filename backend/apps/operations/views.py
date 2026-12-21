@@ -1,0 +1,162 @@
+from rest_framework import permissions, viewsets
+
+from apps.accounts.permissions import IsMaintenanceOrAdmin
+from apps.audit.services import log_audit_event
+from apps.products.models import LifecycleStage, ProductLifecycleEvent
+from .models import (
+    ComponentReplacement,
+    InspectionRecord,
+    MaintenanceRecord,
+    RepairRecord,
+    UsageRecord,
+)
+from .serializers import (
+    ComponentReplacementSerializer,
+    InspectionRecordSerializer,
+    MaintenanceRecordSerializer,
+    RepairRecordSerializer,
+    UsageRecordSerializer,
+)
+
+
+def _refresh_intelligence(product, user):
+    try:
+        from apps.intelligence.services import run_full_product_intelligence
+        run_full_product_intelligence(product, user=user)
+    except Exception:
+        pass
+
+
+class UsageRecordViewSet(viewsets.ModelViewSet):
+    serializer_class = UsageRecordSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    filterset_fields = ["product", "usage_intensity", "performance_condition"]
+    ordering_fields = ["recorded_date", "daily_usage_hours"]
+
+    def get_queryset(self):
+        return UsageRecord.objects.select_related("product", "recorded_by")
+
+    def perform_create(self, serializer):
+        record = serializer.save(recorded_by=self.request.user)
+        product = record.product
+        product.usage_intensity = record.usage_intensity
+        if record.battery_health_pct is not None:
+            product.latest_battery_health_pct = record.battery_health_pct
+        product.save(update_fields=["usage_intensity", "latest_battery_health_pct", "updated_at"])
+        _refresh_intelligence(product, self.request.user)
+        log_audit_event(
+            self.request.user, "USAGE_RECORDED", "Product", str(product.id),
+            f"{product.product_code}: {record.daily_usage_hours}h/day", self.request,
+        )
+
+
+class MaintenanceRecordViewSet(viewsets.ModelViewSet):
+    serializer_class = MaintenanceRecordSerializer
+    permission_classes = [IsMaintenanceOrAdmin]
+    filterset_fields = ["product", "status", "priority", "maintenance_type", "assigned_engineer"]
+    search_fields = ["title", "description", "product__product_code", "product__name"]
+    ordering_fields = ["scheduled_date", "priority", "cost_usd", "status"]
+
+    def get_queryset(self):
+        return MaintenanceRecord.objects.select_related("product", "assigned_engineer")
+
+    def perform_create(self, serializer):
+        rec = serializer.save()
+        product = rec.product
+        if rec.status == "COMPLETED":
+            ProductLifecycleEvent.objects.create(
+                product=product,
+                stage=LifecycleStage.MAINTENANCE,
+                event_date=rec.completed_date or rec.scheduled_date,
+                title=f"Maintenance: {rec.title}",
+                description=rec.outcome_notes or rec.description,
+                recorded_by=self.request.user,
+                cost_usd=rec.cost_usd,
+            )
+            _refresh_intelligence(product, self.request.user)
+        log_audit_event(
+            self.request.user, "MAINTENANCE_CREATED", "MaintenanceRecord", str(rec.id),
+            f"{product.product_code}: {rec.title}", self.request,
+        )
+
+    def perform_update(self, serializer):
+        prev_status = self.get_object().status
+        rec = serializer.save()
+        if prev_status != "COMPLETED" and rec.status == "COMPLETED":
+            ProductLifecycleEvent.objects.create(
+                product=rec.product,
+                stage=LifecycleStage.MAINTENANCE,
+                event_date=rec.completed_date or rec.scheduled_date,
+                title=f"Completed Maintenance: {rec.title}",
+                description=rec.outcome_notes or rec.description,
+                recorded_by=self.request.user,
+                cost_usd=rec.cost_usd,
+            )
+            _refresh_intelligence(rec.product, self.request.user)
+
+
+class RepairRecordViewSet(viewsets.ModelViewSet):
+    serializer_class = RepairRecordSerializer
+    permission_classes = [IsMaintenanceOrAdmin]
+    filterset_fields = ["product", "severity", "was_successful", "warranty_covered"]
+    search_fields = ["fault_summary", "root_cause", "product__product_code", "product__name"]
+    ordering_fields = ["repair_date", "repair_cost_usd", "downtime_hours"]
+
+    def get_queryset(self):
+        return RepairRecord.objects.select_related("product", "engineer")
+
+    def perform_create(self, serializer):
+        rec = serializer.save(engineer=self.request.user)
+        product = rec.product
+        ProductLifecycleEvent.objects.create(
+            product=product,
+            stage=LifecycleStage.REPAIR,
+            event_date=rec.repair_date,
+            title=f"Repair ({rec.severity}): {rec.fault_summary}",
+            description=rec.action_taken,
+            recorded_by=self.request.user,
+            cost_usd=rec.repair_cost_usd,
+        )
+        _refresh_intelligence(product, self.request.user)
+        log_audit_event(
+            self.request.user, "REPAIR_RECORDED", "RepairRecord", str(rec.id),
+            f"{product.product_code}: {rec.fault_summary}", self.request,
+        )
+
+
+class InspectionRecordViewSet(viewsets.ModelViewSet):
+    serializer_class = InspectionRecordSerializer
+    permission_classes = [IsMaintenanceOrAdmin]
+    filterset_fields = ["product", "overall_condition", "safety_passed", "component_replacement_needed"]
+    search_fields = ["findings", "recommended_action", "product__product_code", "product__name"]
+    ordering_fields = ["inspection_date"]
+
+    def get_queryset(self):
+        return InspectionRecord.objects.select_related("product", "inspector")
+
+    def perform_create(self, serializer):
+        rec = serializer.save(inspector=self.request.user)
+        product = rec.product
+        product.current_condition = rec.overall_condition
+        product.save(update_fields=["current_condition", "updated_at"])
+        _refresh_intelligence(product, self.request.user)
+
+
+class ComponentReplacementViewSet(viewsets.ModelViewSet):
+    serializer_class = ComponentReplacementSerializer
+    permission_classes = [IsMaintenanceOrAdmin]
+    filterset_fields = ["product", "old_part_disposition"]
+    ordering_fields = ["replacement_date", "cost_usd"]
+
+    def get_queryset(self):
+        return ComponentReplacement.objects.select_related("product", "component", "performed_by")
+
+    def perform_create(self, serializer):
+        rec = serializer.save(performed_by=self.request.user)
+        if rec.component:
+            rec.component.replacement_count += 1
+            rec.component.health_score = 96.0
+            rec.component.installed_date = rec.replacement_date
+            rec.component.status = "ACTIVE"
+            rec.component.save(update_fields=["replacement_count", "health_score", "installed_date", "status"])
+        _refresh_intelligence(rec.product, self.request.user)
