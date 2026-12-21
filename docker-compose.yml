@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pli-postgres
+    environment:
+      POSTGRES_DB: lifecycle_intelligence
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pli_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lifecycle_intelligence"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: pli-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_ENGINE: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: lifecycle_intelligence
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DJANGO_DEBUG: "False"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/models:/app/models
+      - ./backend/datasets:/app/datasets
+      - ./backend/reports:/app/reports
+      - ./backend/media:/app/media
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: pli-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  pli_pgdata:
