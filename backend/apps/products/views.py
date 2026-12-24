@@ -144,6 +144,16 @@ class ProductViewSet(viewsets.ModelViewSet):
             log_audit_event(request.user, "PRODUCT_ARCHIVED", "Product", str(product.id), product.product_code, request)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+    @action(detail=False, methods=["get"])
+    def warranty_alerts(self, request):
+        """Return products with expired or soon-to-expire warranties."""
+        from .warranty import classify_warranty_alerts
+        try:
+            days = int(request.query_params.get("days", 90))
+        except ValueError:
+            days = 90
+        return Response(classify_warranty_alerts(self.get_queryset(), days_ahead=days))
+
     @action(detail=True, methods=["get"])
     def qrcode(self, request, pk=None):
         """Generate a real local QR code PNG encoding the product's identity and lifecycle summary."""
