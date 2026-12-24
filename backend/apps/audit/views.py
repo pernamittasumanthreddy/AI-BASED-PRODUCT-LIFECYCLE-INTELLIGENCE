@@ -20,6 +20,19 @@ class AuditLogViewSet(viewsets.ReadOnlyModelViewSet):
     def get_queryset(self):
         return AuditLog.objects.select_related("actor")
 
+    @action(detail=False, methods=["get"])
+    def export_csv(self, request):
+        import csv
+        from django.http import HttpResponse
+        from config.sanitizers import sanitize_csv_row
+        resp = HttpResponse(content_type="text/csv")
+        resp["Content-Disposition"] = 'attachment; filename="audit_logs.csv"'
+        writer = csv.writer(resp)
+        writer.writerow(["Timestamp", "Actor", "Action", "Entity", "Entity ID", "Summary"])
+        for log in self.filter_queryset(self.get_queryset())[:500]:
+            writer.writerow(sanitize_csv_row([log.created_at.isoformat(), log.actor.email if log.actor else "System", log.action, log.entity_type, log.entity_id, log.summary]))
+        return resp
+
 
 class NotificationViewSet(viewsets.ModelViewSet):
     serializer_class = NotificationSerializer
