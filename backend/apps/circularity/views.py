@@ -73,6 +73,18 @@ class RecyclingRecordViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return RecyclingRecord.objects.select_related("product", "facility", "processed_by")
 
+    @action(detail=False, methods=["get"])
+    def hazardous_audit(self, request):
+        qs = self.get_queryset().filter(contains_hazardous_materials=True)
+        verified = qs.filter(hazardous_handling_verified=True).count()
+        unverified = qs.filter(hazardous_handling_verified=False).count()
+        return Response({
+            "total_hazardous_records": qs.count(),
+            "verified_count": verified,
+            "unverified_count": unverified,
+            "compliance_rate_pct": round((verified / qs.count() * 100.0) if qs.count() else 100.0, 1),
+        })
+
     def perform_create(self, serializer):
         rec = serializer.save(processed_by=self.request.user)
         product = rec.product
