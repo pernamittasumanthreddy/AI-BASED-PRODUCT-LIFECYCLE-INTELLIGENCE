@@ -136,6 +136,7 @@ class RepairRecord(models.Model):
 
     class Meta:
         ordering = ["-repair_date", "-created_at"]
+        indexes = [models.Index(fields=["product", "repair_date"])]
 
 
 class InspectionRecord(models.Model):
