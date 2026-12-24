@@ -155,6 +155,18 @@ class ProductViewSet(viewsets.ModelViewSet):
         return Response(classify_warranty_alerts(self.get_queryset(), days_ahead=days))
 
     @action(detail=True, methods=["get"])
+    def export_lifecycle_csv(self, request, pk=None):
+        """Export a single product's lifecycle event history to CSV."""
+        product = self.get_object()
+        response = HttpResponse(content_type="text/csv")
+        response["Content-Disposition"] = f'attachment; filename="{product.product_code}-lifecycle.csv"'
+        writer = csv.writer(response)
+        writer.writerow(["Product Code", "Stage", "Date", "Title", "Location", "Cost (USD)", "Description"])
+        for ev in product.lifecycle_events.all().order_by("event_date", "created_at"):
+            writer.writerow([product.product_code, ev.get_stage_display(), ev.event_date, ev.title, ev.location, ev.cost_usd, ev.description])
+        return response
+
+    @action(detail=True, methods=["get"])
     def qrcode(self, request, pk=None):
         """Generate a real local QR code PNG encoding the product's identity and lifecycle summary."""
         product = self.get_object()
