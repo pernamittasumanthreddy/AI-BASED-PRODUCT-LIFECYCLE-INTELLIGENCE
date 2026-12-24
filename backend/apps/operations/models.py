@@ -98,7 +98,7 @@ class MaintenanceRecord(models.Model):
 
     class Meta:
         ordering = ["-scheduled_date", "-created_at"]
-        indexes = [models.Index(fields=["status", "scheduled_date"])]
+        indexes = [models.Index(fields=["status", "scheduled_date"], name="ops_maint_status_date_idx")]
 
     @property
     def health_delta(self) -> float | None:
@@ -136,7 +136,7 @@ class RepairRecord(models.Model):
 
     class Meta:
         ordering = ["-repair_date", "-created_at"]
-        indexes = [models.Index(fields=["product", "repair_date"])]
+        indexes = [models.Index(fields=["product", "repair_date"], name="ops_repair_prod_date_idx")]
 
 
 class InspectionRecord(models.Model):
