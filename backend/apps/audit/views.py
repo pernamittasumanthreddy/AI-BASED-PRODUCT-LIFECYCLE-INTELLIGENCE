@@ -58,6 +58,24 @@ class SystemSettingViewSet(viewsets.ModelViewSet):
     queryset = SystemSetting.objects.all()
 
 
+class DiagnosticsView(APIView):
+    permission_classes = [IsAdminUserRole]
+
+    def get(self, request):
+        from apps.accounts.models import User
+        from apps.products.models import Product
+        from apps.intelligence.models import MLModelVersion
+        return Response({
+            "database_engine": settings.ACTIVE_DB_BACKEND,
+            "offline_only": True,
+            "external_apis": False,
+            "users_count": User.objects.count(),
+            "products_count": Product.objects.count(),
+            "ml_models_registered": MLModelVersion.objects.count(),
+            "audit_events_count": AuditLog.objects.count(),
+        })
+
+
 class HealthCheckView(APIView):
     permission_classes = [permissions.AllowAny]
 
