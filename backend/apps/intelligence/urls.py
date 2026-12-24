@@ -7,6 +7,7 @@ from .views import (
     MLModelVersionViewSet,
     PredictionLogViewSet,
     ProductIntelligenceView,
+    ReassessHighRiskView,
     RecommendationViewSet,
     SimulatePredictionView,
 )
@@ -22,5 +23,6 @@ router.register("logs", PredictionLogViewSet, basename="prediction-log")
 urlpatterns = [
     path("product/<uuid:product_id>/", ProductIntelligenceView.as_view(), name="product-intelligence"),
     path("simulate/", SimulatePredictionView.as_view(), name="simulate-prediction"),
+    path("reassess_high_risk/", ReassessHighRiskView.as_view(), name="reassess-high-risk"),
     path("", include(router.urls)),
 ]

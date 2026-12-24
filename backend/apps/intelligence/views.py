@@ -89,6 +89,19 @@ class ProductIntelligenceView(APIView):
         return Response(result, status=status.HTTP_200_OK)
 
 
+class ReassessHighRiskView(APIView):
+    """Re-run local ML pipeline across all currently elevated-risk assets (admins only)."""
+    permission_classes = [IsAdminUserRole]
+
+    def post(self, request):
+        qs = Product.objects.filter(is_archived=False, failure_risk_level__in=["HIGH", "CRITICAL"])[:25]
+        count = 0
+        for prod in qs:
+            run_full_product_intelligence(prod, user=request.user)
+            count += 1
+        return Response({"reassessed": count})
+
+
 class SimulatePredictionView(APIView):
     """Interactive local ML simulator allowing what-if lifespan & failure risk testing."""
 
