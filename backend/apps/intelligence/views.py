@@ -35,6 +35,17 @@ class MLModelVersionViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = MLModelVersion.objects.all()
     filterset_fields = ["task", "is_active", "model_key"]
 
+    @action(detail=False, methods=["get"])
+    def leaderboard(self, request):
+        regs = list(MLModelVersion.objects.filter(task="regression"))
+        clfs = list(MLModelVersion.objects.filter(task="classification"))
+        regs.sort(key=lambda m: float((m.metrics or {}).get("r2", -1)), reverse=True)
+        clfs.sort(key=lambda m: float((m.metrics or {}).get("f1_score", -1)), reverse=True)
+        return Response({
+            "regressors": MLModelVersionSerializer(regs[:15], many=True).data,
+            "classifiers": MLModelVersionSerializer(clfs[:15], many=True).data,
+        })
+
     @action(detail=False, methods=["get"], permission_classes=[permissions.AllowAny])
     def summary(self, request):
         summary = load_training_summary(settings.ML_MODELS_DIR)
