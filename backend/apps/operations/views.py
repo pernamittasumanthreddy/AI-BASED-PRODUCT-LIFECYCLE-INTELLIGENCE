@@ -137,6 +137,19 @@ class RepairRecordViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return RepairRecord.objects.select_related("product", "engineer")
 
+    @action(detail=False, methods=["get"])
+    def cost_summary(self, request):
+        qs = self.get_queryset()
+        by_sev = list(qs.values("severity").annotate(count=Count("id"), total_cost=Sum("repair_cost_usd")).order_by("-total_cost"))
+        warranty = qs.filter(warranty_covered=True).aggregate(count=Count("id"), total=Sum("repair_cost_usd"))
+        total = qs.aggregate(total=Sum("repair_cost_usd"), count=Count("id"))
+        return Response({
+            "total_repairs": total["count"] or 0,
+            "total_cost_usd": round(float(total["total"] or 0), 2),
+            "warranty_covered_count": warranty["count"] or 0,
+            "by_severity": [{"severity": x["severity"], "count": x["count"], "total_cost_usd": round(float(x["total_cost"] or 0), 2)} for x in by_sev],
+        })
+
     def perform_create(self, serializer):
         rec = serializer.save(engineer=self.request.user)
         product = rec.product
