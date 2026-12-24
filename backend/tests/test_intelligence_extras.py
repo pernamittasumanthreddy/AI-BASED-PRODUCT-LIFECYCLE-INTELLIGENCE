@@ -20,3 +20,6 @@ def test_ml_leaderboard_ranks_models():
     assert resp.status_code == 200
     assert resp.data["regressors"][0]["model_key"] == "xgb"
     assert resp.data["classifiers"][0]["model_key"] == "rfc"
+    rec_sum = client.get("/api/intelligence/recommendations/summary/")
+    assert rec_sum.status_code == 200
+    assert "active_count" in rec_sum.data

@@ -155,6 +155,19 @@ class RecommendationViewSet(viewsets.ModelViewSet):
     search_fields = ["product__product_code", "product__name", "action_label"]
     queryset = Recommendation.objects.select_related("product__category")
 
+    @action(detail=False, methods=["get"])
+    def summary(self, request):
+        from django.db.models import Count, Sum
+        active = Recommendation.objects.filter(status="ACTIVE")
+        by_action = list(active.values("action", "action_label").annotate(count=Count("id")).order_by("-count"))
+        agg = active.aggregate(savings=Sum("net_savings_if_repaired_usd"), co2=Sum("estimated_co2_avoided_kg"))
+        return Response({
+            "active_count": active.count(),
+            "total_potential_savings_usd": round(float(agg["savings"] or 0), 2),
+            "total_estimated_co2_avoided_kg": round(float(agg["co2"] or 0), 2),
+            "by_action": by_action,
+        })
+
 
 class PredictionLogViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = PredictionLogSerializer
