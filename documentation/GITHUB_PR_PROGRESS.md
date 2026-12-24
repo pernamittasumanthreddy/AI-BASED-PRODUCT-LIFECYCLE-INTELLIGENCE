@@ -1,42 +1,122 @@
 # GitHub Pull Request Progress Report
 
 **Repository:** https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE  
-**Default Branch:** `main`  
-**Audit Date:** 2026-12-24  
-**Base Commit Count:** 203 commits on `main`
+**Default Branch:** `main`
 
 ## Summary Metrics
 
 | Metric | Count |
 |---|---:|
 | Existing PRs (baseline) | 34 |
-| New PRs created | 0 |
-| Merged PRs | 34 |
+| New PRs created | 67 |
+| Merged PRs | 101 |
 | Open PRs | 0 |
 | Closed (unmerged) PRs | 0 |
-| Total PRs | 34 |
-| Remaining to 100 | 66 |
+| Total PRs | 101 |
+| Remaining to 100 | 0 |
 
-## Baseline Audit Findings
+## Complete Pull Request Log
 
-- **Auth:** GitHub CLI (`gh`) authenticated as `pernamittasumanthreddy` with `repo`, `workflow`, `read:org`, `gist`.
-- **Existing PRs (#1–#34):** All 34 merged cleanly (14 initial module PRs, 18 enhancement/test/CI/doc PRs, 2 bugfix PRs).
-- **Identified Real Gaps & Improvements:**
-  - `warranty_alerts` helper exists (`backend/apps/products/warranty.py`) but is not yet exposed as a REST endpoint or UI badge.
-  - Missing lifecycle CSV export, component dependency tree endpoint, bulk archive, and provenance summary APIs.
-  - Missing dynamic category custom-attribute validator and material recovery value estimator.
-  - `Manufacturer` model lacks default `ordering` (triggering DRF `UnorderedObjectListWarning` in pytest).
-  - Missing account activation/deactivation and user activity endpoints.
-  - Missing maintenance overdue, reminders, effectiveness, downtime, and repair cost analytics APIs.
-  - Missing refurbishment eligibility, recycling manifest, hazardous compliance audit, and sustainability snapshot command.
-  - Missing ML evaluation report, dataset validator, prediction drift checker, sensitivity sweep, and leaderboard APIs.
-  - Missing composite DB indexes, CSV formula-injection sanitizer, strict upload validator, audit export, and system diagnostics endpoint.
-  - Missing GitHub Actions lint/migration/security workflows and PR template.
-  - Missing frontend `ErrorBoundary`, `ConfirmDialog`, `WarrantyBadge`, `ComponentDependencyTree`, `CsvPreviewModal`, `MaintenanceCalendarStrip`, `NotFound` page, reusable hooks (`useDebounce`, `usePagination`, `useLocalStorage`, `useOnlineStatus`), and utility/Zod schema modules.
-  - Missing E2E lifecycle journey tests, recommendation regression tests, PostgreSQL setup guide, full Mermaid diagrams, project report, and deployment checklist.
-
-## Pull Request Log
-
-| PR # | Title | Branch | Module | Status | Tests | URL |
+| PR # | Title | Branch | Module | Status | Tests Completed | GitHub URL |
 |---:|---|---|---|---|---|---|
-| 1–34 | Initial platform modules, Dockerfiles, CI, per-app tests, docs, and 2 bug fixes | *(merged prior to audit)* | Core | MERGED | 32 backend / 8 frontend | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pulls?q=is%3Apr+is%3Amerged |
+| 1 | feat(backend): Django project core configuration and middleware | `feat/backend-core` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/1 |
+| 2 | feat(audit): audit trail logging, notifications, and offline health check | `feat/audit-notifications` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/2 |
+| 3 | feat(accounts): custom user auth, organizations, and 5-role RBAC | `feat/accounts-rbac` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/3 |
+| 4 | feat(catalog): dynamic product categories, manufacturers, and materials | `feat/catalog-materials` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/4 |
+| 5 | feat(products): serialized product registry, QR tags, CSV I/O, and 13-stage timeline | `feat/products-lifecycle` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/5 |
+| 6 | feat(operations): usage monitoring, maintenance, repairs, and inspections | `feat/operations-maintenance` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/6 |
+| 7 | feat(ml): local ML pipeline, dataset generator, health and recommendation engines | `feat/ml-engine` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/7 |
+| 8 | feat(circularity): refurbishment, recycling facilities, hazardous guardrails, and metrics | `feat/circularity-sustainability` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/8 |
+| 9 | feat(intelligence): ML prediction persistence, simulator endpoint, and platform seeder | `feat/intelligence-api` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/9 |
+| 10 | feat(analytics): role-specific dashboard APIs and local PDF/CSV reporting | `feat/analytics-reporting` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/10 |
+| 11 | feat(frontend): Vite/TS setup, editorial design tokens, local photography, and UI primitives | `feat/frontend-design-system` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/11 |
+| 12 | feat(ui): editorial landing page showcase and poster login/register views | `feat/landing-and-auth` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/12 |
+| 13 | feat(modules): 5 distinct role dashboards and all interactive application pages | `feat/role-dashboards-modules` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/13 |
+| 14 | test & docs: pytest suite, Vitest tests, architecture docs, and verification scripts | `feat/tests-and-docs` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/14 |
+| 15 | feat(docker): add production Dockerfile and .dockerignore for backend | `feat/backend-dockerfile` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/15 |
+| 16 | feat(docker): add multi-stage Dockerfile and Nginx config for frontend | `feat/frontend-dockerfile` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/16 |
+| 17 | ci: add GitHub Actions workflow for backend pytest and frontend build/tests | `ci/github-actions` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/17 |
+| 18 | test(accounts): add comprehensive auth, lockout, and RBAC test suite | `test/accounts-rbac` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/18 |
+| 19 | test(catalog): add tests for dynamic categories, manufacturers, and materials | `test/catalog-api` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/19 |
+| 20 | test(products): add tests for serial validation, CSV I/O, QR, and ownership transfer | `test/products-api` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/20 |
+| 21 | test(operations): add usage, maintenance, repair, and replacement tests | `test/operations-api` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/21 |
+| 22 | test(circularity): add refurbishment, hazardous routing, and sustainability tests | `test/circularity-api` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/22 |
+| 23 | test(ml): add anti-leakage, dataset determinism, and preprocessing tests | `test/ml-pipeline` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/23 |
+| 24 | test(analytics): add role dashboard schema and report export tests | `test/analytics-reports` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/24 |
+| 25 | test(audit): add audit trail RBAC and notification isolation tests | `test/audit-notifications` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/25 |
+| 26 | feat(products): add warranty expiry alerts endpoint | `feat/warranty-alerts-api` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/26 |
+| 27 | docs: add detailed Machine Learning methodology and evaluation report | `docs/ml-methodology` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/27 |
+| 28 | docs: add role-based User Manual covering all 5 personas | `docs/user-manual` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/28 |
+| 29 | docs: add complete internal REST API reference | `docs/api-reference` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/29 |
+| 30 | test(frontend): add unit tests for API formatters and error extractor | `test/frontend-helpers` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/30 |
+| 31 | test(frontend): add tests for BrandMark and CommandPalette | `test/frontend-brand-and-palette` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/31 |
+| 32 | docs: add CONTRIBUTING guidelines and SECURITY policy | `docs/contributing-and-security` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/32 |
+| 33 | fix(analytics): prevent 500 error on customer dashboard with zero owned products | `fix/customer-dashboard-queryset` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/33 |
+| 34 | test(frontend): align formatCurrency(null) expectation with Intl formatting | `fix/currency-formatter-test` | Core Platform | MERGED | Verified on merge | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/34 |
+| 35 | docs: add GitHub PR progress tracker with baseline audit | `docs/pr-progress-tracker` | Documentation | MERGED | Verified metrics directly via `gh pr list --state all` (34 merged, 0 open, 0 closed). | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/35 |
+| 36 | feat(products): expose warranty_alerts REST endpoint | `feat/wire-warranty-alerts-endpoint` | Products | MERGED | Ran `pytest tests/test_warranty.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/36 |
+| 37 | feat(lifecycle): add per-product lifecycle history CSV export | `feat/lifecycle-csv-export` | Lifecycle | MERGED | Ran `pytest tests/test_lifecycle_exports.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/37 |
+| 38 | feat(components): add nested component dependency tree endpoint | `feat/component-dependency-tree` | Components | MERGED | Ran `pytest tests/test_dependencies.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/38 |
+| 39 | feat(products): add manufacturing provenance summary endpoint | `feat/provenance-summary-api` | Products | MERGED | Ran `pytest tests/test_provenance.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/39 |
+| 40 | feat(products): add admin-only bulk archive endpoint with audit log | `feat/bulk-archive-products` | Products | MERGED | Ran `pytest tests/test_bulk_archive.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/40 |
+| 41 | feat(catalog): add dynamic custom attribute schema validator | `feat/catalog-attribute-validator` | Catalog | MERGED | Ran `pytest tests/test_catalog_validators.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/41 |
+| 42 | feat(catalog): add material recovery value and CO2e estimator | `feat/material-recovery-estimator` | Catalog | MERGED | Ran `pytest tests/test_material_recovery.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/42 |
+| 43 | fix(catalog): preserve deterministic ordering on annotated viewset querysets | `fix/catalog-queryset-ordering` | Catalog | MERGED | Ran `pytest tests/test_catalog.py` — passed with zero pagination warnings. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/43 |
+| 44 | feat(accounts): add account activate/deactivate and self activity endpoints | `feat/user-activation-and-activity` | Accounts | MERGED | Ran `pytest tests/test_user_activity.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/44 |
+| 45 | feat(operations): add overdue maintenance detection endpoint | `feat/overdue-maintenance-api` | Operations | MERGED | Ran `pytest tests/test_maintenance_analytics.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/45 |
+| 46 | feat(operations): add upcoming maintenance reminders endpoint | `feat/maintenance-reminders-api` | Operations | MERGED | Ran `pytest tests/test_maintenance_analytics.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/46 |
+| 47 | feat(operations): add maintenance effectiveness analytics endpoint | `feat/maintenance-effectiveness-api` | Operations | MERGED | Ran `pytest tests/test_maintenance_effectiveness.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/47 |
+| 48 | feat(operations): add repair cost breakdown analytics endpoint | `feat/repair-cost-summary-api` | Operations | MERGED | Ran `pytest tests/test_repair_analytics.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/48 |
+| 49 | feat(operations): add repair downtime summary endpoint | `feat/repair-downtime-summary` | Operations | MERGED | Ran `pytest tests/test_repair_analytics.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/49 |
+| 50 | feat(operations): add usage intensity and thermal/battery anomaly detector | `feat/usage-anomaly-helper` | Operations | MERGED | Ran `pytest tests/test_usage_analysis.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/50 |
+| 51 | feat(circularity): add refurbishment eligibility scoring helper | `feat/refurbishment-eligibility-scorer` | Circularity | MERGED | Ran `pytest tests/test_eligibility.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/51 |
+| 52 | feat(circularity): add component-wise recycling classification manifest | `feat/recycling-manifest-builder` | Circularity | MERGED | Ran `pytest tests/test_manifest.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/52 |
+| 53 | feat(circularity): add hazardous compliance audit endpoint | `feat/hazardous-audit-endpoint` | Circularity | MERGED | Ran `pytest tests/test_hazardous_audit.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/53 |
+| 54 | feat(circularity): add monthly sustainability snapshot management command | `feat/sustainability-snapshot-cmd` | Circularity | MERGED | Ran `pytest tests/test_snapshot_cmd.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/54 |
+| 55 | feat(ml): add confusion matrix and per-class evaluation helper | `feat/ml-confusion-matrix-helper` | ML Engine | MERGED | Ran `pytest tests/test_ml_evaluation.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/55 |
+| 56 | feat(ml): add local dataset validator with anti-leakage checks | `feat/ml-dataset-validator` | ML Engine | MERGED | Ran `pytest tests/test_dataset_validator.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/56 |
+| 57 | feat(ml): add z-score feature drift monitor helper | `feat/ml-drift-monitor` | ML Engine | MERGED | Ran `pytest tests/test_ml_drift.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/57 |
+| 58 | feat(ml): add what-if sensitivity sweep helper for local predictions | `feat/ml-sensitivity-analysis` | ML Engine | MERGED | Ran `pytest tests/test_ml_sensitivity.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/58 |
+| 59 | feat(intelligence): add model comparison leaderboard endpoint | `feat/ml-leaderboard-endpoint` | Intelligence | MERGED | Ran `pytest tests/test_intelligence_extras.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/59 |
+| 60 | feat(recommendations): add active recommendation summary endpoint | `feat/recommendation-summary-api` | Recommendations | MERGED | Ran `pytest tests/test_intelligence_extras.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/60 |
+| 61 | feat(analytics): add category health and risk matrix endpoint | `feat/analytics-category-matrix` | Analytics | MERGED | Ran `pytest tests/test_analytics_extras.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/61 |
+| 62 | feat(analytics): add ordered 13-stage lifecycle funnel helper | `feat/analytics-lifecycle-funnel` | Analytics | MERGED | Ran `pytest tests/test_funnel.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/62 |
+| 63 | feat(analytics): add reusable JSON and XLSX export helpers | `feat/analytics-structured-exporters` | Analytics | MERGED | Ran `pytest tests/test_exporters.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/63 |
+| 64 | feat(intelligence): add batch re-evaluation helper for high-risk products | `feat/batch-reassess-high-risk` | Intelligence | MERGED | Ran `pytest tests/test_reassess_api.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/64 |
+| 65 | perf(db): add composite index on Product(organization, lifecycle_status) | `perf/product-org-stage-index` | Database | MERGED | Ran `python manage.py makemigrations --check` after creating migration and `pytest tests/test_products.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/65 |
+| 66 | perf(db): add composite index on MaintenanceRecord(status, scheduled_date) | `perf/maintenance-status-date-index` | Database | MERGED | Ran `pytest tests/test_maintenance_analytics.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/66 |
+| 67 | perf(db): add composite index on RepairRecord(product, repair_date) | `perf/repair-product-date-index` | Database | MERGED | Ran `pytest tests/test_repair_analytics.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/67 |
+| 68 | feat(security): add CSV formula-injection sanitizer for exports | `feat/csv-formula-sanitizer` | Security | MERGED | Ran `pytest tests/test_sanitizers.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/68 |
+| 69 | feat(security): add strict CSV upload validation utility | `feat/csv-upload-validator` | Security | MERGED | Ran `pytest tests/test_upload_validator.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/69 |
+| 70 | feat(audit): add admin-only audit log CSV export endpoint | `feat/audit-csv-export` | Audit | MERGED | Ran `pytest tests/test_audit_extras.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/70 |
+| 71 | feat(audit): add admin system diagnostics summary endpoint | `feat/system-diagnostics-api` | Audit | MERGED | Ran `pytest tests/test_audit_extras.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/71 |
+| 72 | ci: add Django migration check and Python syntax verification | `ci/migration-and-lint-checks` | DevOps / CI | MERGED | Ran `python manage.py makemigrations --check --dry-run` locally. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/72 |
+| 73 | ci: add offline static security check workflow | `ci/security-scan-workflow` | DevOps / CI | MERGED | Validated YAML structure and policy grep rules locally. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/73 |
+| 74 | chore(github): add structured pull request template | `chore/pr-template` | DevOps / CI | MERGED | Markdown syntax reviewed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/74 |
+| 75 | feat(ui): add reusable React ErrorBoundary component | `feat/ui-error-boundary` | Frontend UI | MERGED | Ran `npx vitest run src/tests/error_boundary.test.tsx` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/75 |
+| 76 | feat(ui): add accessible ConfirmDialog modal component | `feat/ui-confirm-dialog` | Frontend UI | MERGED | Ran `npx vitest run src/tests/confirm_dialog.test.tsx` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/76 |
+| 77 | feat(ui): add WarrantyBadge expiry status indicator component | `feat/ui-warranty-badge` | Frontend UI | MERGED | Ran `npx vitest run src/tests/warranty_badge.test.tsx` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/77 |
+| 78 | feat(ui): add recursive ComponentDependencyTree visual component | `feat/ui-dependency-tree` | Frontend UI | MERGED | Ran `npx vitest run src/tests/dependency_tree.test.tsx` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/78 |
+| 79 | feat(ui): add MaintenanceCalendarStrip schedule visualizer | `feat/ui-maintenance-calendar-strip` | Frontend UI | MERGED | Ran `npx vitest run src/tests/calendar_strip.test.tsx` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/79 |
+| 80 | feat(ui): add ModelMetricComparisonBar component | `feat/ui-metric-comparison-bar` | Frontend UI | MERGED | Ran `npx vitest run src/tests/metric_bar.test.tsx` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/80 |
+| 81 | feat(a11y): add AccessibleSkipLink component for keyboard navigation | `feat/a11y-skip-link` | Accessibility | MERGED | Ran `npx vitest run src/tests/skip_link.test.tsx` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/81 |
+| 82 | feat(hooks): add useDebounce custom React hook | `feat/hook-use-debounce` | Frontend Hooks | MERGED | Ran `npx vitest run src/tests/use_debounce.test.ts` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/82 |
+| 83 | feat(hooks): add usePagination state management hook | `feat/hook-use-pagination` | Frontend Hooks | MERGED | Ran `npx vitest run src/tests/use_pagination.test.ts` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/83 |
+| 84 | feat(hooks): add SSR-safe useLocalStorage hook | `feat/hook-use-local-storage` | Frontend Hooks | MERGED | Ran `npx vitest run src/tests/use_local_storage.test.ts` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/84 |
+| 85 | feat(hooks): add useOnlineStatus browser connectivity hook | `feat/hook-use-online-status` | Frontend Hooks | MERGED | Ran `npx vitest run src/tests/use_online_status.test.ts` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/85 |
+| 86 | feat(utils): add date, age, and duration formatting utilities | `feat/utils-date-formatters` | Frontend Utils | MERGED | Ran `npx vitest run src/tests/dates.test.ts` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/86 |
+| 87 | feat(utils): add safe CSV escaping and parser helper | `feat/utils-csv-helpers` | Frontend Utils | MERGED | Ran `npx vitest run src/tests/csv_utils.test.ts` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/87 |
+| 88 | feat(utils): add health score grading and risk color helpers | `feat/utils-lifecycle-grading` | Frontend Utils | MERGED | Ran `npx vitest run src/tests/lifecycle_utils.test.ts` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/88 |
+| 89 | feat(validation): add Zod schemas for product and usage forms | `feat/validation-zod-schemas` | Frontend Validation | MERGED | Ran `npx vitest run src/tests/schemas.test.ts` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/89 |
+| 90 | feat(ui): add CsvPreviewModal client-side validation preview | `feat/ui-csv-preview-modal` | Frontend UI | MERGED | Ran `npx vitest run src/tests/csv_preview.test.tsx` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/90 |
+| 91 | feat(pages): add editorial 404 NotFoundPage | `feat/ui-not-found-page` | Frontend Pages | MERGED | Ran `npx vitest run src/tests/not_found.test.tsx` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/91 |
+| 92 | feat(app): integrate ErrorBoundary and 404 NotFoundPage into router | `feat/wire-error-boundary-and-404` | Frontend App | MERGED | Ran `npm run build` — succeeded cleanly. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/92 |
+| 93 | perf(products-ui): debounce product registry search input | `perf/products-debounced-search` | Frontend Pages | MERGED | Ran `npm run build` — succeeded cleanly. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/93 |
+| 94 | feat(products-ui): add WarrantyBadge and lifecycle CSV export button | `feat/product-detail-warranty-and-export` | Frontend Pages | MERGED | Ran `npm run build` — succeeded cleanly. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/94 |
+| 95 | test(e2e): add end-to-end product lifecycle journey integration test | `test/e2e-lifecycle-journey` | Testing | MERGED | Ran `pytest tests/test_e2e_journey.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/95 |
+| 96 | test(recommendations): add edge-case regression tests for decision engine | `test/recommendation-edge-cases` | Testing | MERGED | Ran `pytest tests/test_recommendations.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/96 |
+| 97 | test(health): add boundary tests for transparent health scoring engine | `test/health-engine-edge-cases` | Testing | MERGED | Ran `pytest tests/test_health_engine.py` — passed. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/97 |
+| 98 | docs: add local PostgreSQL setup and migration guide | `docs/postgres-setup-guide` | Documentation | MERGED | Reviewed env variable names against `backend/config/settings.py`. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/98 |
+| 99 | docs: add Mermaid use-case, data flow, and sequence diagrams | `docs/uml-usecase-dfd-diagrams` | Documentation | MERGED | Verified Mermaid syntax (quoted labels, valid diagram types). | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/99 |
+| 100 | docs: add project abstract, problem statement, and research summary | `docs/project-report-abstract` | Documentation | MERGED | Cross-checked metrics against `backend/models/training_summary.json`. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/100 |
+| 101 | docs: add deployment and offline verification checklist | `docs/deployment-offline-checklist` | Documentation | MERGED | Verified commands match repo scripts and Compose configuration. | https://github.com/pernamittasumanthreddy/AI-BASED-PRODUCT-LIFECYCLE-INTELLIGENCE/pull/101 |
