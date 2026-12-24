@@ -34,6 +34,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - run: python -m compileall -q apps config ml_engine
+      - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py migrate --noinput
       - run: python -c "from pathlib import Path; from ml_engine.trainer import train_all_models; train_all_models(Path('datasets'), Path('models'))"
       - run: pytest
