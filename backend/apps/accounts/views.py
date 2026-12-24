@@ -145,6 +145,35 @@ class UserViewSet(viewsets.ModelViewSet):
         created = serializer.save()
         log_audit_event(self.request.user, "USER_CREATED", "User", str(created.id), created.email, self.request)
 
+    @action(detail=True, methods=["post"])
+    def activate(self, request, pk=None):
+        target = self.get_object()
+        target.is_active = True
+        target.save(update_fields=["is_active"])
+        log_audit_event(request.user, "USER_ACTIVATED", "User", str(target.id), target.email, request)
+        return Response({"id": str(target.id), "is_active": True})
+
+    @action(detail=True, methods=["post"])
+    def deactivate(self, request, pk=None):
+        target = self.get_object()
+        if target.id == request.user.id:
+            return Response({"detail": "You cannot deactivate your own account."}, status=status.HTTP_400_BAD_REQUEST)
+        target.is_active = False
+        target.save(update_fields=["is_active"])
+        log_audit_event(request.user, "USER_DEACTIVATED", "User", str(target.id), target.email, request)
+        return Response({"id": str(target.id), "is_active": False})
+
     def perform_update(self, serializer):
         updated = serializer.save()
         log_audit_event(self.request.user, "USER_UPDATED", "User", str(updated.id), updated.email, self.request)
+
+
+class UserActivityView(APIView):
+    """Return recent authenticated user activity trail."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        from apps.audit.models import AuditLog
+        from apps.audit.serializers import AuditLogSerializer
+        logs = AuditLog.objects.filter(actor=request.user).order_by("-created_at")[:25]
+        return Response({"count": len(logs), "results": AuditLogSerializer(logs, many=True).data})
