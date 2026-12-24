@@ -15,7 +15,7 @@ class ProductCategoryViewSet(viewsets.ModelViewSet):
     ordering_fields = ["name", "expected_lifespan_months", "created_at"]
 
     def get_queryset(self):
-        return ProductCategory.objects.annotate(product_count=Count("products", distinct=True))
+        return ProductCategory.objects.annotate(product_count=Count("products", distinct=True)).order_by("name")
 
     def perform_create(self, serializer):
         obj = serializer.save()
@@ -30,7 +30,7 @@ class ManufacturerViewSet(viewsets.ModelViewSet):
     ordering_fields = ["name", "repairability_index"]
 
     def get_queryset(self):
-        return Manufacturer.objects.annotate(product_count=Count("products", distinct=True))
+        return Manufacturer.objects.annotate(product_count=Count("products", distinct=True)).order_by("name")
 
 
 class MaterialViewSet(viewsets.ModelViewSet):
