@@ -336,6 +336,31 @@ class DashboardView(APIView):
         )
 
 
+class CategoryMatrixView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        from django.db.models import Q
+        rows = []
+        qs = Product.objects.filter(is_archived=False).values("category__name").annotate(
+            total=Count("id"),
+            high_risk=Count("id", filter=Q(failure_risk_level__in=["HIGH", "CRITICAL"])),
+            avg_health=Avg("current_health_score"),
+            avg_rul=Avg("remaining_useful_life_months"),
+        ).order_by("-total")
+        for item in qs:
+            tot = item["total"] or 1
+            rows.append({
+                "category": item["category__name"],
+                "total": item["total"],
+                "high_risk": item["high_risk"],
+                "high_risk_pct": round(item["high_risk"] / tot * 100.0, 1),
+                "avg_health": round(float(item["avg_health"] or 0), 1),
+                "avg_rul": round(float(item["avg_rul"] or 0), 1),
+            })
+        return Response({"results": rows})
+
+
 class FullAnalyticsView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
