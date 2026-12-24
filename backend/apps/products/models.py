@@ -105,7 +105,7 @@ class Product(models.Model):
         indexes = [
             models.Index(fields=["category", "lifecycle_status"]),
             models.Index(fields=["current_condition", "failure_risk_level"]),
-            models.Index(fields=["organization", "lifecycle_status"]),
+            models.Index(fields=["organization", "lifecycle_status"], name="products_pr_org_stage_idx"),
         ]
 
     def __str__(self) -> str:
