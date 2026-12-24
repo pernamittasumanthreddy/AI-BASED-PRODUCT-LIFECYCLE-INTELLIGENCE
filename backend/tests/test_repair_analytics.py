@@ -25,3 +25,7 @@ def test_repair_cost_summary():
     assert resp.data["total_repairs"] == 2
     assert resp.data["total_cost_usd"] == 300.0
     assert resp.data["warranty_covered_count"] == 1
+    dt = client.get("/api/operations/repairs/downtime_summary/")
+    assert dt.status_code == 200
+    assert dt.data["total_downtime_hours"] == 14.0
+    assert dt.data["avg_downtime_hours"] == 7.0
