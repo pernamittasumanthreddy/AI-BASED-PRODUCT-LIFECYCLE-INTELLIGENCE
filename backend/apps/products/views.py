@@ -174,6 +174,15 @@ class ProductViewSet(viewsets.ModelViewSet):
         tree = build_dependency_tree(product.components.all())
         return Response({"product_code": product.product_code, "tree": tree})
 
+    @action(detail=False, methods=["get"])
+    def provenance_summary(self, request):
+        """Summarize manufacturing origin by country and OEM."""
+        from django.db.models import Count
+        qs = self.get_queryset()
+        by_country = list(qs.values("manufacturer__country").annotate(count=Count("id")).order_by("-count"))
+        by_oem = list(qs.values("manufacturer__name", "manufacturer__country").annotate(count=Count("id")).order_by("-count"))
+        return Response({"by_country": by_country, "by_manufacturer": by_oem})
+
     @action(detail=True, methods=["get"])
     def qrcode(self, request, pk=None):
         """Generate a real local QR code PNG encoding the product's identity and lifecycle summary."""
