@@ -65,6 +65,16 @@ class MaintenanceRecordViewSet(viewsets.ModelViewSet):
         return MaintenanceRecord.objects.select_related("product", "assigned_engineer")
 
     @action(detail=False, methods=["get"])
+    def reminders(self, request):
+        try:
+            days = max(1, min(180, int(request.query_params.get("days", 30))))
+        except ValueError:
+            days = 30
+        today = date.today()
+        qs = self.get_queryset().filter(scheduled_date__gte=today, scheduled_date__lte=today + timedelta(days=days), status="SCHEDULED")
+        return Response({"window_days": days, "count": qs.count(), "results": self.get_serializer(qs[:50], many=True).data})
+
+    @action(detail=False, methods=["get"])
     def overdue(self, request):
         qs = self.get_queryset().filter(scheduled_date__lt=date.today(), status__in=["SCHEDULED", "IN_PROGRESS", "OVERDUE"])
         return Response({"count": qs.count(), "results": self.get_serializer(qs[:50], many=True).data})

@@ -24,3 +24,7 @@ def test_overdue_maintenance_endpoint():
     assert resp.status_code == 200
     assert resp.data["count"] == 1
     assert resp.data["results"][0]["title"] == "Late Check"
+    rem = client.get("/api/operations/maintenance/reminders/?days=14")
+    assert rem.status_code == 200
+    assert rem.data["count"] == 1
+    assert rem.data["results"][0]["title"] == "Future Check"
