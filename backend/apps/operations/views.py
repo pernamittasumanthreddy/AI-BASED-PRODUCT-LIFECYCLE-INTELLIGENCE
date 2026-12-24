@@ -138,6 +138,19 @@ class RepairRecordViewSet(viewsets.ModelViewSet):
         return RepairRecord.objects.select_related("product", "engineer")
 
     @action(detail=False, methods=["get"])
+    def downtime_summary(self, request):
+        qs = self.get_queryset()
+        agg = qs.aggregate(total=Sum("downtime_hours"), avg=Avg("downtime_hours"), count=Count("id"))
+        ok = qs.filter(was_successful=True).count()
+        total = agg["count"] or 0
+        return Response({
+            "total_repairs": total,
+            "total_downtime_hours": round(float(agg["total"] or 0), 2),
+            "avg_downtime_hours": round(float(agg["avg"] or 0), 2),
+            "success_rate_pct": round((ok / total * 100.0) if total else 100.0, 1),
+        })
+
+    @action(detail=False, methods=["get"])
     def cost_summary(self, request):
         qs = self.get_queryset()
         by_sev = list(qs.values("severity").annotate(count=Count("id"), total_cost=Sum("repair_cost_usd")).order_by("-total_cost"))
