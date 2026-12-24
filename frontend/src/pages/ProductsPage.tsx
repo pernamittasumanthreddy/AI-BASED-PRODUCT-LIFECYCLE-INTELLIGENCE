@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Download, Plus, Search, Trash2, Upload, Eye, Box } from "lucide-react";
 import { api, extractErrorMessage, formatCurrency } from "../services/api";
 import { useToast } from "../app/ToastContext";
+import { useDebounce } from "../hooks/useDebounce";
 import {
   LIFECYCLE_STAGES,
   type Manufacturer,
@@ -28,6 +29,7 @@ export default function ProductsPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 280);
   const [categoryFilter, setCategoryFilter] = useState("");
   const [stageFilter, setStageFilter] = useState("");
   const [riskFilter, setRiskFilter] = useState("");
@@ -77,7 +79,7 @@ export default function ProductsPage() {
     setLoading(true);
     try {
       const params: Record<string, string | number> = { page, page_size: 14 };
-      if (search.trim()) params.search = search.trim();
+      if (debouncedSearch.trim()) params.search = debouncedSearch.trim();
       if (categoryFilter) params.category = categoryFilter;
       if (stageFilter) params.lifecycle_status = stageFilter;
       if (riskFilter) params.failure_risk_level = riskFilter;
@@ -90,7 +92,7 @@ export default function ProductsPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, categoryFilter, stageFilter, riskFilter, notify]);
+  }, [page, debouncedSearch, categoryFilter, stageFilter, riskFilter, notify]);
 
   useEffect(() => {
     fetchProducts();
