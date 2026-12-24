@@ -167,6 +167,14 @@ class ProductViewSet(viewsets.ModelViewSet):
         return response
 
     @action(detail=True, methods=["get"])
+    def dependency_tree(self, request, pk=None):
+        """Return hierarchical component dependency graph for a product."""
+        from .dependencies import build_dependency_tree
+        product = self.get_object()
+        tree = build_dependency_tree(product.components.all())
+        return Response({"product_code": product.product_code, "tree": tree})
+
+    @action(detail=True, methods=["get"])
     def qrcode(self, request, pk=None):
         """Generate a real local QR code PNG encoding the product's identity and lifecycle summary."""
         product = self.get_object()
