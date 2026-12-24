@@ -75,6 +75,19 @@ class MaintenanceRecordViewSet(viewsets.ModelViewSet):
         return Response({"window_days": days, "count": qs.count(), "results": self.get_serializer(qs[:50], many=True).data})
 
     @action(detail=False, methods=["get"])
+    def effectiveness(self, request):
+        completed = list(self.get_queryset().filter(status="COMPLETED"))
+        deltas = [float(m.health_after) - float(m.health_before) for m in completed if m.health_before is not None and m.health_after is not None]
+        total_cost = sum(float(m.cost_usd) for m in completed)
+        total_downtime = sum(float(m.downtime_hours) for m in completed)
+        return Response({
+            "completed_count": len(completed),
+            "avg_health_gain": round(sum(deltas) / len(deltas), 2) if deltas else 0.0,
+            "total_cost_usd": round(total_cost, 2),
+            "total_downtime_hours": round(total_downtime, 2),
+        })
+
+    @action(detail=False, methods=["get"])
     def overdue(self, request):
         qs = self.get_queryset().filter(scheduled_date__lt=date.today(), status__in=["SCHEDULED", "IN_PROGRESS", "OVERDUE"])
         return Response({"count": qs.count(), "results": self.get_serializer(qs[:50], many=True).data})
