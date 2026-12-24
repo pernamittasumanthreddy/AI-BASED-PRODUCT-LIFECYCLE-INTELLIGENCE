@@ -20,3 +20,6 @@ def test_audit_csv_export_rbac():
     assert resp.status_code == 200
     assert "text/csv" in resp["Content-Type"]
     assert "'=1+1 check" in resp.content.decode("utf-8")
+    diag = client.get("/api/audit/diagnostics/")
+    assert diag.status_code == 200
+    assert diag.data["external_apis"] is False
