@@ -183,6 +183,18 @@ class ProductViewSet(viewsets.ModelViewSet):
         by_oem = list(qs.values("manufacturer__name", "manufacturer__country").annotate(count=Count("id")).order_by("-count"))
         return Response({"by_country": by_country, "by_manufacturer": by_oem})
 
+    @action(detail=False, methods=["post"])
+    def bulk_archive(self, request):
+        """Safely archive multiple products (admins only)."""
+        if request.user.role not in (RoleChoices.SUPER_ADMIN, RoleChoices.ORG_ADMIN) and not request.user.is_superuser:
+            return Response({"detail": "Administrator permissions required."}, status=status.HTTP_403_FORBIDDEN)
+        ids = request.data.get("ids", [])
+        if not isinstance(ids, list) or not ids:
+            return Response({"detail": "Provide a non-empty list of product IDs."}, status=status.HTTP_400_BAD_REQUEST)
+        updated = self.get_queryset().filter(id__in=ids).update(is_archived=True)
+        log_audit_event(request.user, "BULK_ARCHIVE", "Product", "", f"Archived {updated} products", request)
+        return Response({"archived": updated})
+
     @action(detail=True, methods=["get"])
     def qrcode(self, request, pk=None):
         """Generate a real local QR code PNG encoding the product's identity and lifecycle summary."""
