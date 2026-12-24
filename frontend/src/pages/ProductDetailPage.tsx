@@ -17,6 +17,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { api, extractErrorMessage, formatCurrency } from "../services/api";
 import { useToast } from "../app/ToastContext";
 import { LIFECYCLE_STAGES, type Material, type PaginatedResponse, type Product } from "../types";
+import { WarrantyBadge } from "../components/WarrantyBadge";
 import {
   ConditionBadge,
   HealthRing,
@@ -172,7 +173,7 @@ export default function ProductDetailPage() {
               <span>Age: {product.age_months} mo</span>
               <span>RUL Forecast: <strong className="text-forest-700 dark:text-ivory-100">{product.remaining_useful_life_months} mo</strong></span>
               <span>Stage: {product.lifecycle_status_display}</span>
-              <span>Warranty: {product.warranty_active ? "Active" : "Expired"}</span>
+              <WarrantyBadge expiryDate={product.warranty_expiry} />
             </div>
           </div>
         </div>
@@ -196,6 +197,9 @@ export default function ProductDetailPage() {
             <button onClick={() => setEventModal(true)} className="editorial-btn-outline text-xs">
               <Plus className="w-3.5 h-3.5" /> Add Lifecycle Event
             </button>
+            <a href={`/api/products/items/${product.id}/export_lifecycle_csv/`} className="editorial-btn-outline text-xs text-center">
+              Export Lifecycle CSV
+            </a>
           </div>
         </div>
       </div>
