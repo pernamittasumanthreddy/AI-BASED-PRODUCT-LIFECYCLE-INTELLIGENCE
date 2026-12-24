@@ -1,4 +1,8 @@
+from datetime import date, timedelta
+from django.db.models import Avg, Count, Sum
 from rest_framework import permissions, viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
 
 from apps.accounts.permissions import IsMaintenanceOrAdmin
 from apps.audit.services import log_audit_event
@@ -59,6 +63,11 @@ class MaintenanceRecordViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         return MaintenanceRecord.objects.select_related("product", "assigned_engineer")
+
+    @action(detail=False, methods=["get"])
+    def overdue(self, request):
+        qs = self.get_queryset().filter(scheduled_date__lt=date.today(), status__in=["SCHEDULED", "IN_PROGRESS", "OVERDUE"])
+        return Response({"count": qs.count(), "results": self.get_serializer(qs[:50], many=True).data})
 
     def perform_create(self, serializer):
         rec = serializer.save()
