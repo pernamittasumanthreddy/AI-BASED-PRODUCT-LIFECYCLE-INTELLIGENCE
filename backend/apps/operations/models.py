@@ -98,6 +98,7 @@ class MaintenanceRecord(models.Model):
 
     class Meta:
         ordering = ["-scheduled_date", "-created_at"]
+        indexes = [models.Index(fields=["status", "scheduled_date"])]
 
     @property
     def health_delta(self) -> float | None:
