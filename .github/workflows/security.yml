@@ -1,0 +1,20 @@
+name: Security & Offline Policy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  offline-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify zero external AI API endpoints
+        run: |
+          if grep -rnE "api\.openai\.com|generativelanguage\.googleapis\.com|api\.anthropic\.com" backend/apps backend/ml_engine frontend/src; then
+            echo "ERROR: External AI API reference detected!"
+            exit 1
+          fi
+          echo "OK: Zero external AI API calls found."
